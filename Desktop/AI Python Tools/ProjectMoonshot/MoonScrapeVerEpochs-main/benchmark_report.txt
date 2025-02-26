@@ -1,0 +1,37 @@
+
+        Benchmark Report
+        ================
+        
+        Analysis Overview:
+        - Start Time: 2025-02-26 15:00:52.128530
+        - End Time: 2025-02-26 15:01:12.673469
+        - Total Duration: 20.54 seconds
+        - Total Requests: 4
+        - Total Tokens Processed: 1929
+        
+        Epoch Performance:
+        
+            - Epoch 1:
+              Duration: 5.43 seconds
+              Score: 0.67
+              Tokens: 499
+              TPS: 91.88 tokens/second
+            
+            - Epoch 2:
+              Duration: 5.50 seconds
+              Score: 0.64
+              Tokens: 521
+              TPS: 94.81 tokens/second
+            
+            - Epoch 3:
+              Duration: 5.05 seconds
+              Score: 0.96
+              Tokens: 498
+              TPS: 98.57 tokens/second
+            
+            - Epoch 4:
+              Duration: 4.56 seconds
+              Score: 1.00
+              Tokens: 411
+              TPS: 90.12 tokens/second
+            
