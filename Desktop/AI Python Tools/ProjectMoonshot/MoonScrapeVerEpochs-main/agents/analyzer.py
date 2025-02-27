@@ -61,7 +61,7 @@ class OpenRouterAnalyzer:
                 Analysis Epoch: {epoch}
                 
                 Directly answer this question: {self.user_prompt}
-                Always give 10 key points relative to the query, in a blog format naturally written.
+                Answer this question in a (1) paragraph format.
                 
                 Use this content as your source:
                 {summary}

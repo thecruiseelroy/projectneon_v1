@@ -7,8 +7,9 @@ from datetime import datetime
 from nltk.tokenize import word_tokenize
 import numpy as np
 from pathlib import Path
-from transformers import BertTokenizer, BertModel
+from transformers import BertTokenizer, BertModel, AutoModel
 import torch
+from peft import LoraConfig, get_peft_model
 
 class IntentAgent:
     def __init__(self, db):
@@ -20,9 +21,22 @@ class IntentAgent:
             "Content-Type": "application/json"
         }
         self.user_prompt = None
-        # Initialize BERT model and tokenizer
+        
+        # Initialize BERT with LoRA
         self.tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
-        self.bert_model = BertModel.from_pretrained('bert-base-uncased')
+        base_model = AutoModel.from_pretrained('bert-base-uncased')
+        
+        # Configure LoRA
+        lora_config = LoraConfig(
+            r=8,  # Rank of the low-rank matrices
+            lora_alpha=16,  # Scaling factor
+            target_modules=["query", "value"],  # Apply to attention layers
+            lora_dropout=0.1,
+            bias="none",
+            task_type="FEATURE_EXTRACTION"
+        )
+        
+        self.bert_model = get_peft_model(base_model, lora_config)
         self.bert_model.eval()  # Set to evaluation mode
 
     def set_prompt(self, prompt: str):
@@ -135,16 +149,12 @@ class IntentAgent:
     async def process_urls(self, urls: List[str]) -> Dict[str, str]:
         processed_data = {}
         total_urls = len(urls)
-        
         current_date = datetime.now().strftime("%Y-%m-%d")
-        
-        with self.db.conn:
-            cursor = self.db.conn.cursor()
-            
-            for i, url in enumerate(urls, 1):
-                try:
-                    print(f"\nProcessing URL {i}/{total_urls}: {url}")
-                    
+
+        async def process_single_url(url):
+            try:
+                with self.db.conn:
+                    cursor = self.db.conn.cursor()
                     cursor.execute('''SELECT content FROM seo_content 
                                    JOIN urls ON seo_content.url_id = urls.id 
                                    WHERE urls.url = ?''', (url,))
@@ -165,10 +175,20 @@ class IntentAgent:
                             - Prioritize recent sources
                             """
                             
-                        processed_data[url] = content
-                except Exception as e:
-                    print(f"Processing failed: {str(e)}")
+                        return url, content
+            except Exception as e:
+                print(f"Processing failed for {url}: {str(e)}")
+            return url, None
+
+        # Process all URLs concurrently
+        print(f"\nStarting async processing of {total_urls} URLs...")
+        results = await asyncio.gather(*(process_single_url(url) for url in urls))
         
+        # Collect successful results
+        for url, content in results:
+            if content:
+                processed_data[url] = content
+
         print(f"\nURL analysis complete! Processed {total_urls} URLs, found relevant content in {len(processed_data)} URLs")
         
         if processed_data:
