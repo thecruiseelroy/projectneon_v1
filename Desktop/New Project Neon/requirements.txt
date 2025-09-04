@@ -1,0 +1,8 @@
+requests
+fastapi
+uvicorn
+python-multipart
+beautifulsoup4
+lxml
+pandas
+supabase

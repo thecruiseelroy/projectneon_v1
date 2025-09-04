@@ -1,0 +1,11 @@
+{
+    "api_key": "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",
+    "model": "google/gemini-2.5-flash-lite",
+    "supabase": {
+        "url": "https://byyhvmeugyoxxajsfqnj.supabase.co",
+        "service_role_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5eWh2bWV1Z3lveHhhanNmcW5qIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NjYxNDcxMSwiZXhwIjoyMDcyMTkwNzExfQ.M5BTZDQ4y6inL8BUMt0pH_0aSh_L4aQfD4c_uJiB3Yc"
+    },
+    "use_supabase_memory": true,
+    "max_rag_context_length": 100000,
+    "token_limit": 100000
+}

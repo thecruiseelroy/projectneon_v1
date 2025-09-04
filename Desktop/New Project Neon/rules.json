@@ -1,0 +1,11 @@
+{
+    "seo_rules": [
+        "Always include keyword analysis in responses",
+        "Generate FAQ schemas for medical health queries",
+        "Use RAG context for all URL-related questions"
+    ],
+    "rag_rules": [
+        "Assume all queries relate to files in the memory directory",
+        "Force inclusion of all .txt, .md, and .csv files as context"
+    ]
+}
